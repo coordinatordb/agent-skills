@@ -12,7 +12,7 @@ Contributions that keep these skills accurate, concise, and aligned with Coordin
    - Keep `SKILL.md` short and scannable (core guardrails + routing table).
    - Place detailed syntax, tables, XML schemas, and examples in `references/*.md`.
 3. **Verify every technical claim against CoordinatorDB.**
-   - Check SQL keywords (`CHANGE TABLE`, `UNION ALL`/`DISTINCT`, `REALIZED`/`ALIAS`), table engines (`MergeColumns`, `Memory`), settings, error codes, `system.*` tables, and Rust APIs directly against the CoordinatorDB repository and [coordinatordb.com/docs](https://coordinatordb.com/docs).
+   - Check SQL keywords (`CHANGE TABLE`, `UNION ALL`/`DISTINCT`, `REALIZED`/`ALIAS`), table engines (`MergeColumns`, `Memory`), settings, error codes, `system.*` tables, and Rust APIs directly against the CoordinatorDB repository and [coordinatordb.com](https://coordinatordb.com).
    - Prefer short `Wrong` vs. `Right` snippets over long prose.
 4. **Keep documentation in sync.**
    - Register any new skill in [README.md](README.md) and record notable changes in [CHANGELOG.md](CHANGELOG.md).

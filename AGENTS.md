@@ -19,7 +19,7 @@ Guidelines for maintaining the `coordinatordb/agent-skills` repository.
 - Write all repository content in clear, direct English.
 - Describe CoordinatorDB strictly using its own terminology (`CHANGE TABLE`, `MergeColumns`, `Memory`, `REALIZED`, `system.table_catalog`, `system.data_parts`, `Playground`, `data skipping index`). Never mention competing columnar database products.
 - Prefer concrete `Wrong` vs `Right` SQL/XML/Rust snippets over abstract prose.
-- Verify every SQL keyword, setting name, error code, XML tag, and Rust method against the CoordinatorDB source repository and `coordinatordb.com/docs`.
+- Verify every SQL keyword, setting name, error code, XML tag, and Rust method against the CoordinatorDB source repository and `coordinatordb.com`.
 - Keep each fact in a single authoritative skill/reference file; cross-reference sibling skills instead of duplicating large tables.
 
 ## Validation

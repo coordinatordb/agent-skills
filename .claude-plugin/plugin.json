@@ -6,7 +6,7 @@
     "name": "CoordinatorDB",
     "url": "https://coordinatordb.com"
   },
-  "homepage": "https://coordinatordb.com/docs",
+  "homepage": "https://coordinatordb.com",
   "repository": "https://github.com/coordinatordb/agent-skills",
   "license": "Apache-2.0",
   "skills": "./skills/"

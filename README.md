@@ -11,7 +11,7 @@
 </h3>
 
 <p align="center">
-  <a href="https://coordinatordb.com/docs"><img src="https://img.shields.io/badge/docs-coordinatordb.com-0A66C2?style=flat-square" alt="Documentation"></a>
+  <a href="https://coordinatordb.com"><img src="https://img.shields.io/badge/docs-coordinatordb.com-0A66C2?style=flat-square" alt="Documentation"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-agentskills.io-111827?style=flat-square" alt="Agent Skills Standard"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-2EA043?style=flat-square" alt="Apache 2.0 License"></a>
 </p>
@@ -160,7 +160,7 @@ python3 scripts/validate_skills.py
 
 ## Links & License
 
-- **Documentation**: [coordinatordb.com/docs](https://coordinatordb.com/docs)
+- **Documentation**: [coordinatordb.com](https://coordinatordb.com)
 - **Agent Setup & MCP Server**: [Agent Setup](https://coordinatordb.com/docs/ai/agent-setup) · [MCP Server](https://coordinatordb.com/docs/ai/coordinator-mcp-server)
 - **Database Repository**: [github.com/coordinatordb/coordinatordb](https://github.com/coordinatordb/coordinatordb)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
