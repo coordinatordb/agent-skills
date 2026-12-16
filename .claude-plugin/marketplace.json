@@ -1,0 +1,35 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "coordinatordb",
+  "description": "Official CoordinatorDB agent skills for SQL, performance optimization, hybrid search, clients, cloud storage, and clustering.",
+  "owner": {
+    "name": "CoordinatorDB",
+    "url": "https://coordinatordb.com"
+  },
+  "plugins": [
+    {
+      "name": "coordinatordb",
+      "description": "Official CoordinatorDB agent skills covering SQL dialect, performance optimization, BM25/HNSW hybrid search, CLI/HTTP/Rust clients, S3/R2 cloud storage, and Raft clustering.",
+      "source": "./",
+      "version": "0.1.0",
+      "author": {
+        "name": "CoordinatorDB",
+        "url": "https://coordinatordb.com"
+      },
+      "homepage": "https://coordinatordb.com/docs",
+      "repository": "https://github.com/coordinatordb/agent-skills",
+      "license": "Apache-2.0",
+      "category": "database",
+      "keywords": [
+        "coordinatordb",
+        "database",
+        "sql",
+        "columnar",
+        "analytics",
+        "vector-search",
+        "hybrid-search",
+        "rust"
+      ]
+    }
+  ]
+}

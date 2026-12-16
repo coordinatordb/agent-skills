@@ -1,0 +1,16 @@
+{
+  "name": "coordinatordb",
+  "description": "Official CoordinatorDB agent skills for SQL, performance optimization, hybrid search, clients, cloud storage, and clustering.",
+  "owner": {
+    "name": "CoordinatorDB",
+    "url": "https://coordinatordb.com"
+  },
+  "plugins": [
+    {
+      "name": "coordinatordb",
+      "description": "Official CoordinatorDB agent skills covering SQL dialect, performance optimization, BM25/HNSW hybrid search, CLI/HTTP/Rust clients, S3/R2 cloud storage, and Raft clustering.",
+      "source": "./",
+      "version": "0.1.0"
+    }
+  ]
+}
