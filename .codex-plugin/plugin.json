@@ -1,6 +1,6 @@
 {
   "name": "coordinatordb",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official CoordinatorDB agent skills covering SQL dialect, performance optimization, BM25/HNSW hybrid search, CLI/HTTP/Rust clients, S3/R2 cloud storage, and Raft clustering.",
   "author": {
     "name": "CoordinatorDB",

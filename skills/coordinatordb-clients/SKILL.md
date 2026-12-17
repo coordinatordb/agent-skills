@@ -4,7 +4,7 @@ description: Connect to and integrate with CoordinatorDB using the coordinator-d
 license: Apache-2.0
 metadata:
   author: coordinatordb
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # CoordinatorDB Clients & Interfaces
@@ -30,4 +30,4 @@ CoordinatorDB ships as one binary (`coordinator-db`) serving Native TCP/TLS, HTT
 
 | Task | Reference |
 | --- | --- |
-| CLI subcommands, flags, console commands (`\G`, `import`), 18 output formats, HTTP API endpoints/status codes, Playground routes, Wire Protocol v20 | [references/cli-http-playground.md](references/cli-http-playground.md) |
+| CLI subcommands, flags, console commands (`\G`, `import`), 19 output formats, HTTP API endpoints/status codes, Playground routes, Wire Protocol v20 | [references/cli-http-playground.md](references/cli-http-playground.md) |

@@ -21,7 +21,7 @@
 | `LowCardinality` on numbers | `LowCardinality(UInt32)` | `LowCardinality(String)` or `LowCardinality(Nullable(String))` | `SUSPICIOUS_TYPE_FOR_LOW_CARDINALITY` (`1050`); supports `String`, `FixedString(N)`, `UUID` (and `Nullable` thereof). |
 | String quotes | `SELECT "hello";` | `SELECT 'hello';` or `$tag$raw 'text'$tag$` | `"..."` and `` `...` `` are always identifiers. |
 | `CHECK` constraints | `CREATE TABLE t (price Float64 CHECK (price > 0));` | `CREATE TABLE t (price Float64, CONSTRAINT positive_price CHECK price > 0);` | Column-level `CHECK` is rejected; use a table-level constraint (named `CONSTRAINT` recommended; unnamed table-level `CHECK (...)` also works). |
-| `url()` with Parquet / Arrow | `SELECT * FROM url('https://.../a.parquet');` | Use `file('a.parquet')`, `s3(...)` / `r2(...)`, or pipe into `INSERT ... FORMAT parquet` | `url()` does not support `parquet`, `arrow_file`, or `arrow_stream`. |
+| Multi-file archive without `::` | `SELECT * FROM url('https://.../multi.zip');` | `SELECT * FROM url('https://.../multi.zip :: data/*.csv', 'csv_with_column_names');` | Single-file archives auto-open without `::`, but multi-file `.zip`/`.tar`/`.7z` archives require an explicit `::` member pattern (`INVALID_ARGUMENT` `1012`). |
 | `EXPLAIN` sub-modes | `EXPLAIN QUERY PLAN SELECT ...;` | `EXPLAIN SELECT ...;` or `SELECT * FROM (EXPLAIN SELECT ...);` | Only plain `EXPLAIN <statement>` is supported. |
 
 ## Quoting, Case Sensitivity, Comments & Literals

@@ -1,16 +1,17 @@
 # Formats, Direct File/Object Queries & `system.*` Tables
 
-## All 21 Built-In Data Formats
+## All 22 Built-In Data Formats
 
-Compression auto-detection: `.gz`/`.gzip` (`gzip`), `.zst`/`.zstd` (`zstd`), `'auto'` (default), `'none'`. Schema inference previews up to 8 MiB / 10,000 rows.
+Compression auto-detection: `.gz`/`.gzip` (`gzip`), `.zst`/`.zstd` (`zstd`), `'auto'` (default), `'none'`. Archive containers (`.zip`, `.tar`, `.tar.gz`/`.tgz`, `.tar.zst`/`.tzst`, `.7z`) work across `url()`, `file()`, `s3()`, and `r2()` via `archive :: member_glob` syntax (or omit `::` for single-file archives). Schema inference previews up to 8 MiB / 10,000 rows.
 
 | Format Name | In | Out | Extensions / Notes |
 | --- | :---: | :---: | --- |
 | `csv` / `csv_with_column_names` / `csv_with_column_names_and_types` | Yes | Yes | `.csv` |
 | `tsv` / `tsv_with_column_names` / `tsv_with_column_names_and_types` | Yes | Yes | `.tsv`, `.tab` (`tsv` is default batch/HTTP output) |
 | `json_lines` | Yes | Yes | `.json`, `.jsonl`, `.ndjson` |
-| `parquet` | Yes | Yes | `.parquet` (Range-read & projection pushdown on `file()`/`s3()`/`r2()`) |
+| `parquet` | Yes | Yes | `.parquet` (Range-read & projection pushdown on `file()`/`url()`/`s3()`/`r2()`) |
 | `arrow_file` / `arrow_stream` | Yes | Yes | `.arrow`, `.arrowstream` |
+| `xlsx` | Yes | Yes | `.xlsx` (streaming reader & workbook exporter; settings: `xlsx_sheet`, `xlsx_range`, `xlsx_header`, `xlsx_skip_empty_rows`) |
 | `binary_column_blocks` | Yes | Yes | `.native` (fastest columnar wire/bulk format) |
 | `binary_rows_with_column_names` / `binary_rows_with_column_names_and_types` | Yes | Yes | Typed row-binary with headers |
 | `message_pack` | Yes | Yes | `.msgpk`, `.msgpack` |
@@ -34,11 +35,17 @@ SELECT * FROM fileCluster('default', 'events/*.parquet', 'parquet', 'id UInt64, 
 
 ### HTTP(S) (`url()`)
 ```sql
+-- Syntax: url(URL [, format [, structure [, compression]]])
 SELECT * FROM url('https://example.com/data.jsonl.gz', 'json_lines');
+SELECT id, amount FROM url('https://example.com/orders.parquet') WHERE amount > 100;
+SELECT * FROM url('https://example.com/report.xlsx') SETTINGS xlsx_sheet = 'Sales', xlsx_range = 'A1:D50';
+SELECT * FROM url('https://example.com/bundle.zip :: data/*.csv', 'csv_with_column_names');
+SELECT * FROM url('https://example.com/logs.tar.gz :: 2026/{01..03}/*.jsonl');
 ```
-- Auto-decompresses `.gz`/`.zst`.
-- Does **not** support `parquet`, `arrow_file`, or `arrow_stream` (use `file()`, `s3()`/`r2()`, or pipe into `INSERT ... FORMAT parquet`).
-- Blocks loopback, private, link-local, and cloud metadata IPs in server mode.
+- Supports all 20 input formats (including `parquet`, `arrow_file`, `arrow_stream`, and `xlsx`) and optional 4th `compression` argument (`'auto'`, `'none'`, `'gzip'`, `'zstd'`).
+- Uses HTTP `Range` requests (`HEAD` / `Range: bytes=0-0` probe) with column projection pushdown for `parquet`, `arrow_file`, `xlsx`, `.zip`, and `.7z`, automatically falling back to a bounded temporary spool (`max_input_temp_file_bytes`) when the server does not support byte ranges or the file is externally compressed.
+- Queries `.zip`, `.tar`, `.tar.gz`/`.tgz`, `.tar.zst`/`.tzst`, and `.7z` archives via `archive :: member_glob` (supporting `*`, `?`, `**`, `{a,b}`, `{N..M}`), or automatically opens single-file archives without `::`. The same archive syntax works in `file()`, `s3()`, and `r2()`.
+- Blocks loopback, private, link-local, and cloud metadata IPs on every redirect and range hop in server mode.
 
 ### S3 & Cloudflare R2 (`s3()`, `r2()`, `s3Cluster()`, `r2Cluster()`)
 Supports named `<connections>` from `config.xml` (recommended) or inline URLs (`s3://`, `r2://`, `https://`), globs (`*`, `**`, `?`, `{a,b}`, `{N..M}`), and hidden virtual columns `_file`, `_path`, `_size` (omitted from `*`).

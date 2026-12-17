@@ -4,7 +4,7 @@ description: Write and troubleshoot CoordinatorDB SQL queries, schemas, data typ
 license: Apache-2.0
 metadata:
   author: coordinatordb
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # CoordinatorDB SQL
@@ -33,7 +33,7 @@ Read only the reference file needed for the current task:
 | Full Wrong-vs-Right cheat sheet, quoting, case rules, parser limits, error codes | [references/common-mistakes.md](references/common-mistakes.md) |
 | `MergeColumns` vs `Memory`, `CREATE TABLE` / `CHANGE TABLE`, all data types (`Bitmap`, `QBit`, `JSON`, `Variant`, `Dynamic`, `LowCardinality`, `Geometry`, `AggregateFunction`), constraints | [references/types-and-engines.md](references/types-and-engines.md) |
 | Analytical SQL (`ASOF JOIN`, `LATERAL`, `ARRAY JOIN`, `PIVOT`/`UNPIVOT`, `QUALIFY`, `DISTINCT ON`, `LIMIT BY`, `WITH FILL`/`LOCF`, `GROUPING SETS`, `SAMPLE`, funnels), DML (`ON CONFLICT`, `MERGE`, `RETURNING`), MVCC transactions, views/MVs, triggers, procedures, UDF/UDTF/UDAF, sequences, dictionaries, `PREPARE` | [references/analytics-and-dml.md](references/analytics-and-dml.md) |
-| All 21 input/output formats, `file()`, `url()`, `s3()`/`r2()`/`s3Cluster()`/`r2Cluster()`, `input()`, generators, and all `system.*` tables | [references/files-and-formats.md](references/files-and-formats.md) |
+| All 22 input/output formats (including `xlsx`), archives (`::`), `file()`, `url()`, `s3()`/`r2()`/`s3Cluster()`/`r2Cluster()`, `input()`, generators, and all `system.*` tables | [references/files-and-formats.md](references/files-and-formats.md) |
 
 ## Sibling Skills
 

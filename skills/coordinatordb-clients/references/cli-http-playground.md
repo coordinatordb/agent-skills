@@ -17,7 +17,7 @@ coordinator-db [--tcp] [CONNECTION_STRING] [--query SQL | --queries-file PATH | 
 - `-q` / `--query SQL` (repeatable; mutually exclusive with `--queries-file` / positional SQL), `--queries-file PATH` (repeatable).
 - `-m` / `--multiline`: wait for `;`, `\G`, or `\G;`.
 - `--format NAME` / `--output-format NAME`, `--vertical` (`one_field_per_line`), `--interactive` (batch then REPL), `--ignore-error` (continue batch, exit `0`).
-- Dynamic setting flags: pass any of the 33 query settings as `--<setting_name> <value>` (e.g., `--max_workers 4`).
+- Dynamic setting flags: pass any of the 39 query settings as `--<setting_name> <value>` (e.g., `--max_workers 4`, `--xlsx_sheet Sales`).
 - Environment variable `COORDINATOR_CLIENT_AGENT` is sent in `HELLO` and recorded in `system.running_queries.invoking_agent`.
 - Exit codes: `0` on success (or `--ignore-error`), `1` on invalid flags, connection/auth failure, or first unignored batch error.
 
@@ -36,7 +36,7 @@ coordinator-db --query "SELECT id, amount FROM orders" --format parquet > orders
 - Interactive console commands: `help [TOPIC]`, `exit`, `import <upload_id>` (case-insensitive; imports Playground upload), and `\G` / `\G;` (**case-sensitive uppercase only**, vertical `one_field_per_line`, cannot combine with `FORMAT`).
 - Format precedence: `\G` > SQL `FORMAT` > `--format`/`--vertical` > mode default (`table` interactive, `tsv` batch).
 - **TTY-safe formats (4)**: `table`, `tsv`, `one_field_per_line`, `json_lines`.
-- **Pipe / file-redirect only (14)**: `tsv_with_column_names`, `tsv_with_column_names_and_types`, `csv`, `csv_with_column_names`, `csv_with_column_names_and_types`, `parquet`, `arrow_file`, `arrow_stream`, `binary_rows_with_column_names`, `binary_rows_with_column_names_and_types`, `binary_column_blocks`, `numpy`, `message_pack`, `protobuf`.
+- **Pipe / file-redirect only (15)**: `tsv_with_column_names`, `tsv_with_column_names_and_types`, `csv`, `csv_with_column_names`, `csv_with_column_names_and_types`, `parquet`, `arrow_file`, `arrow_stream`, `binary_rows_with_column_names`, `binary_rows_with_column_names_and_types`, `binary_column_blocks`, `numpy`, `message_pack`, `protobuf`, `xlsx`.
 
 ## 2. HTTP SQL API (`127.0.0.1:24702`)
 
