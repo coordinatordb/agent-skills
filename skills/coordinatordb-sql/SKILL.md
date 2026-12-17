@@ -39,7 +39,7 @@ Read only the reference file needed for the current task:
 
 - For sorting keys, skipping indexes, projections, partitioning, TTL, codecs, memory limits, disk spill, and `EXPLAIN`, use **`coordinatordb-performance`**.
 - For BM25 full-text, HNSW vector search, `QBit`, and `rrf_score()` hybrid search, use **`coordinatordb-search`**.
-- For CLI, HTTP API, Native TCP, Browser Playground, and embedded Rust (`coordinator` crate), use **`coordinatordb-clients`**.
+- For CLI, HTTP API, Native TCP, and Browser Playground, use **`coordinatordb-clients`**.
 - For `config.xml`, `users.xml`, TLS, S3/R2 storage policies, Raft clusters, and backups/PITR, use **`coordinatordb-ops`**.
 
 ## Minimal Starter Pattern
