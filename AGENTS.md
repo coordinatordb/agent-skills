@@ -12,7 +12,7 @@ Guidelines for maintaining the `coordinatordb/agent-skills` repository.
 
 - `name`: lowercase ASCII letters, digits, and single hyphens only (`^[a-z0-9]+(-[a-z0-9]+)*$`), max 64 characters, exact match with parent folder name.
 - `description`: non-empty, max 1024 characters. Front-load clear trigger terms (`CoordinatorDB`, `coordinator-db`, `MergeColumns`, `CHANGE TABLE`, etc.) and list distinct task branches so agents activate the right skill reliably.
-- `license`: `Apache-2.0`.
+- `license`: `Elastic-2.0`.
 
 ## Content Standards
 

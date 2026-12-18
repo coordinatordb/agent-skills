@@ -1,7 +1,7 @@
 ---
 name: coordinatordb-search
 description: Build full-text BM25, HNSW vector similarity, QBit bit-sliced vector, and hybrid RRF search queries inside CoordinatorDB SQL. Use when creating full_text or vector_similarity indexes, storing Float16/BFloat16/Float32/QBit embeddings, calling bm25(), cosine_distance(), l2_distance(), dot_product(), *_distance_transposed(), or rrf_score(), tuning HNSW recall/filtering, or combining lexical and semantic search in one SQL query.
-license: Apache-2.0
+license: Elastic-2.0
 metadata:
   author: coordinatordb
   version: "0.1.0"

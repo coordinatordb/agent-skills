@@ -1,7 +1,7 @@
 ---
 name: coordinatordb-clients
 description: Connect to and integrate with CoordinatorDB using the coordinator-db CLI, Native TCP/TLS protocol (port 24700), HTTP SQL API (port 24702), or Browser Playground (/play). Use when writing coordinatordb:// connection strings, curl HTTP queries, streaming stdin/HTTP inserts, or CLI batch pipelines.
-license: Apache-2.0
+license: Elastic-2.0
 metadata:
   author: coordinatordb
   version: "0.1.1"

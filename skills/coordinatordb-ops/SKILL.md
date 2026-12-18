@@ -1,7 +1,7 @@
 ---
 name: coordinatordb-ops
 description: "Configure and operate CoordinatorDB in production: config.xml, users.xml RBAC, native TCP TLS, nginx reverse proxy for HTTP/Playground, AWS S3 / Cloudflare R2 tiered storage and local LRU block cache, equal-peer clusters with embedded Raft metastore, replication, distributed 2PC transactions, offline backups, and PITR recovery. Use when editing config.xml or users.xml, setting up S3/R2 disks or connections, deploying multi-node clusters, running SYSTEM commands, or diagnosing 3002/3003/5002/5009-5012 errors."
-license: Apache-2.0
+license: Elastic-2.0
 metadata:
   author: coordinatordb
   version: "0.1.0"

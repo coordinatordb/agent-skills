@@ -1,7 +1,7 @@
 ---
 name: coordinatordb-performance
 description: Design high-speed CoordinatorDB tables and optimize slow queries, memory usage, disk spilling, indexing, partitioning, codecs, TTL, and bulk ingestion. Use when choosing ORDER BY / PRIMARY KEY / PARTITION BY, adding skipping indexes or projections, tuning max_query_memory / max_server_memory / max_sort_memory / max_group_by_memory, reading EXPLAIN output, or troubleshooting OOM (6001/6002), TOO_MANY_PARTS (1091), TOO_MANY_PARTITIONS (1126), or slow scans.
-license: Apache-2.0
+license: Elastic-2.0
 metadata:
   author: coordinatordb
   version: "0.1.0"

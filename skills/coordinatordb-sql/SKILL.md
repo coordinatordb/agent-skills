@@ -1,7 +1,7 @@
 ---
 name: coordinatordb-sql
 description: Write and troubleshoot CoordinatorDB SQL queries, schemas, data types, table engines, DML, MVCC transactions, materialized views, triggers, stored procedures, UDFs, and file/S3/R2 import-export formats. Use whenever working with CoordinatorDB SQL, CHANGE TABLE, MergeColumns, Memory tables, REALIZED/ALIAS columns, system.table_catalog, .cdb databases, file()/url()/s3()/r2() table functions, or converting SQL from another dialect to CoordinatorDB.
-license: Apache-2.0
+license: Elastic-2.0
 metadata:
   author: coordinatordb
   version: "0.1.1"

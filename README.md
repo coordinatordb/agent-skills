@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://coordinatordb.com"><img src="https://img.shields.io/badge/docs-coordinatordb.com-0A66C2?style=flat-square" alt="Documentation"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/standard-agentskills.io-111827?style=flat-square" alt="Agent Skills Standard"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-2EA043?style=flat-square" alt="Apache 2.0 License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Elastic%202.0-0A66C2?style=flat-square" alt="Elastic License 2.0"></a>
 </p>
 
 Official [Agent Skills](https://agentskills.io/) for **CoordinatorDB** — focused instructions and references that help AI coding agents (Claude Code, Cursor, Codex, Copilot, and others) write accurate CoordinatorDB SQL, optimize trillion-row workloads, build hybrid search, integrate clients, and operate clusters.
@@ -163,4 +163,4 @@ python3 scripts/validate_skills.py
 - **Agent Setup & MCP Server**: [Agent Setup](https://coordinatordb.com/docs/ai/agent-setup) · [MCP Server](https://coordinatordb.com/docs/ai/coordinator-mcp-server)
 - **Database Repository**: [github.com/coordinatordb/coordinatordb](https://github.com/coordinatordb/coordinatordb)
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md)
-- **License**: [Apache License 2.0](LICENSE)
+- **License**: [Elastic License 2.0 (ELv2)](LICENSE)
