@@ -70,7 +70,8 @@ cargo add --git https://github.com/coordinatordb/coordinatordb-rs
 use coordinatordb::{BatchOptions, Client, Decimal, Format, QueryOptions, TxOptions, Value};
 
 let client = Client::open_dsn("coordinatordb://analyst:secret@127.0.0.1:24702/default")?;
-client.ping().await?;
+let ping = client.ping().await?;
+println!("Ping {}: {} ({:?})", ping.endpoint, ping.message, ping.latency);
 
 // Stream batch rows in O(1) memory (Format::SqlValues default)
 let mut batch = client.prepare_batch("INSERT INTO events (id, amount)", BatchOptions::default())?;
