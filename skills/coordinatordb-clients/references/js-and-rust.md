@@ -9,7 +9,7 @@
 ### Install
 
 ```bash
-npm install @coordinatordb/client
+npm install github:coordinatordb/coordinatordb-js
 ```
 
 ### Usage
@@ -61,7 +61,7 @@ await client.close();
 ### Install
 
 ```bash
-cargo add coordinatordb
+cargo add --git https://github.com/coordinatordb/coordinatordb-rs
 ```
 
 ### Usage
