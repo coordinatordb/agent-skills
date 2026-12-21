@@ -9,7 +9,7 @@ metadata:
 
 # CoordinatorDB Clients & Interfaces
 
-CoordinatorDB ships as one binary (`coordinator-db`) serving Native TCP/TLS, HTTP, CLI, and Browser Playground with the exact same SQL dialect and `.cdb` storage format, plus official Go, JavaScript / TypeScript, Rust, and JDBC clients over HTTP/HTTPS.
+CoordinatorDB ships as one binary (`coordinator-db`) serving Native TCP/TLS, HTTP, CLI, and Browser Playground with the exact same SQL dialect and `.cdb` storage format, alongside Go, JavaScript / TypeScript, Rust, and JDBC clients over HTTP/HTTPS.
 
 ## Choosing an Interface
 
@@ -25,10 +25,10 @@ CoordinatorDB ships as one binary (`coordinator-db`) serving Native TCP/TLS, HTT
 
 ## Key Connection Rules
 
-1. **Use the official Go client for Go 1.21+ services**: install `go get github.com/coordinatordb/coordinatordb-go`. Prefer `coordinatordb.Open(&coordinatordb.Options{...})`, `QueryAll[T]`/`QueryOne[T]`, `PrepareBatch`, `Export`/`InsertReader`, `Tx`, or `github.com/coordinatordb/coordinatordb-go/stdlib` for `database/sql`.
-2. **Use the official JavaScript / TypeScript client for Node.js, browsers, and edge**: install `npm install github:coordinatordb/coordinatordb-js` (`@coordinatordb/client` for Node.js 18+ or `@coordinatordb/client/web` for browsers, Cloudflare Workers, Bun, and Deno). Prefer `open(...)` / `openDSN(...)`, `queryAll<T>()`, `prepareBatch()`, `exportBytes()`/`insertStream()`, `newSession()`, and `tx()`.
-3. **Use the official Rust client for async Rust services**: install `cargo add --git https://github.com/coordinatordb/coordinatordb-rs`. Prefer `Client::open(...)` / `Client::open_dsn(...)`, `query_with()`, `prepare_batch()`, `export_bytes()`/`insert_stream()`, `new_session()`, and `tx()`.
-4. **Use the official JDBC driver for Java 11+ & SQL IDEs**: download `coordinatordb-jdbc.jar` from `https://github.com/coordinatordb/coordinatordb-jdbc/releases/latest` (`com.coordinatordb.jdbc.CoordinatorDriver`, URL `jdbc:coordinatordb://127.0.0.1:24702/default`).
+1. **Go (1.21+)**: install `go get github.com/coordinatordb/coordinatordb-go`. Prefer `coordinatordb.Open(&coordinatordb.Options{...})`, `QueryAll[T]`/`QueryOne[T]`, `PrepareBatch`, `Export`/`InsertReader`, `Tx`, or `github.com/coordinatordb/coordinatordb-go/stdlib` for `database/sql`.
+2. **JavaScript / TypeScript (Node.js 18+, browsers, edge)**: install `npm install github:coordinatordb/coordinatordb-js` (`@coordinatordb/client` for Node.js 18+ or `@coordinatordb/client/web` for browsers, Cloudflare Workers, Bun, and Deno). Prefer `open(...)` / `openDSN(...)`, `queryAll<T>()`, `prepareBatch()`, `exportBytes()`/`insertStream()`, `newSession()`, and `tx()`.
+3. **Rust (async)**: install `cargo add --git https://github.com/coordinatordb/coordinatordb-rs`. Prefer `Client::open(...)` / `Client::open_dsn(...)`, `query_with()`, `prepare_batch()`, `export_bytes()`/`insert_stream()`, `new_session()`, and `tx()`.
+4. **Java 11+ & SQL IDEs (JDBC)**: download `coordinatordb-jdbc.jar` from `https://github.com/coordinatordb/coordinatordb-jdbc/releases/latest` (`com.coordinatordb.jdbc.CoordinatorDriver`, URL `jdbc:coordinatordb://127.0.0.1:24702/default`).
 5. **Native URI format**: `coordinatordb://[user[:password]@]host[:port][/database][?tls=true[&tls_ca=PATH]]` (defaults to `coordinatordb://default@127.0.0.1:24700/default`). `tls=false` is rejected; `tls_ca` requires `tls=true`. Percent-encode `@` (`%40`) and spaces (`%20`).
 6. **HTTP binds loopback interfaces only** (any loopback IP such as `127.0.0.1`, `::1`, or `localhost`). Put a TLS reverse proxy (nginx/Caddy) in front for remote access (see `coordinatordb-ops`).
 7. **HTTP query params**: `query`, `database`, `param_<name>` (`\N` binds `NULL` when coerced to a `Nullable(...)` typed placeholder such as `{x:Nullable(Int64)}`; untyped `:name`/`@name` params receive literal `\N`), plus stateful session params (`session_id`, `session_timeout`, `session_check`, `session_close`). Unknown or repeated params return `400`. `GET /?query=...` is strictly read-only (`403 READ_ONLY` on writes).

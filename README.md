@@ -7,7 +7,7 @@
 </p>
 
 <h3 align="center">
-  Official Agent Skills for CoordinatorDB
+  Agent Skills for CoordinatorDB
 </h3>
 
 <p align="center">
@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Elastic%202.0-0A66C2?style=flat-square" alt="Elastic License 2.0"></a>
 </p>
 
-Official [Agent Skills](https://agentskills.io/) for **CoordinatorDB** — focused instructions and references that help AI coding agents (Claude Code, Cursor, Codex, Copilot, and others) write accurate CoordinatorDB SQL, optimize trillion-row workloads, build hybrid search, integrate clients, and operate clusters.
+[Agent Skills](https://agentskills.io/) for **CoordinatorDB** — focused instructions and references that help AI coding agents (Claude Code, Cursor, Codex, Copilot, and others) write accurate CoordinatorDB SQL, optimize trillion-row workloads, build hybrid search, integrate clients, and operate clusters.
 
 <p align="center">
   <strong>
